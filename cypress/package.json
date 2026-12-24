@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "scripts": { "test": "cypress run --project .." },
+  "devDependencies": { "cypress": "13.17.0" }
+}

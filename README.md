@@ -73,3 +73,7 @@ src/
 - **Paciente não possui tela de cadastro** — O cadastro é realizado exclusivamente pelo doutor
 - **Imutabilidade** — Prontuários protegidos por hashes (conceito de blockchain)
 - **Auditoria** — Cada registro possui hash para validação de integridade
+
+## Testes de ponta a ponta
+
+Consulte o [guia de execução do Cypress e da integração com o FastAPI](e2e/README.md).
