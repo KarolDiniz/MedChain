@@ -1,3 +1,4 @@
+import { configDefaults } from 'vitest/config'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
@@ -13,6 +14,7 @@ export default defineConfig({
     },
   },
   test: {
+    exclude: [...configDefaults.exclude, 'cypress/**'],
     globals: true,
     environment: 'jsdom',
     setupFiles: './src/test/setup.js',

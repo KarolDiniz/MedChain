@@ -370,6 +370,7 @@ export function DoctorDashboard() {
 
           <motion.section
             className="dashboard-stats"
+            data-cy="dashboard-stats"
             aria-label="Resumo"
             variants={itemVariants}
           >

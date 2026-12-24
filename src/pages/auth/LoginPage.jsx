@@ -24,7 +24,7 @@ function AuthField({ id, label, icon, className = '', ...inputProps }) {
       <label className="auth-sr-only" htmlFor={id}>{label}</label>
       <div className="auth-input-wrap">
         <Icon className="auth-input-icon" size={18} strokeWidth={2} aria-hidden />
-        <input id={id} className={`auth-input ${className}`.trim()} {...inputProps} />
+        <input id={id} data-cy={id} className={`auth-input ${className}`.trim()} {...inputProps} />
       </div>
     </div>
   );
@@ -32,7 +32,7 @@ function AuthField({ id, label, icon, className = '', ...inputProps }) {
 
 function AuthError({ message }) {
   return (
-    <p className="auth-error" role="alert">
+    <p data-cy="auth-error" className="auth-error" role="alert">
       <AlertCircle size={16} strokeWidth={2.25} aria-hidden />
       <span>{message}</span>
     </p>
@@ -225,6 +225,7 @@ export function LoginPage() {
                   <button
                     type="button"
                     className={`auth-segmented-btn ${userType === 'doctor' ? 'is-active' : ''}`}
+                    data-cy="doctor-access"
                     onClick={() => handleTypeSwitch('doctor')}
                     aria-pressed={userType === 'doctor'}
                   >
@@ -258,7 +259,7 @@ export function LoginPage() {
                     autoComplete="current-password"
                   />
                   {error && <AuthError message={error} />}
-                  <button type="submit" className="auth-submit" disabled={loading}>
+                  <button data-cy="login-submit" type="submit" className="auth-submit" disabled={loading}>
                     <span>{loading ? 'Entrando...' : 'Entrar'}</span>
                     {!loading && <ArrowRight size={18} strokeWidth={2.25} aria-hidden />}
                   </button>
@@ -270,6 +271,7 @@ export function LoginPage() {
                     <button
                       type="button"
                       className="auth-link"
+                      data-cy="doctor-signup"
                       onClick={() => setShowRegister(true)}
                     >
                       Cadastre-se como doutor
@@ -379,7 +381,7 @@ export function LoginPage() {
 
                   {error && <AuthError message={error} />}
 
-                  <button type="submit" className="auth-submit" disabled={loading}>
+                  <button data-cy="register-submit" type="submit" className="auth-submit" disabled={loading}>
                     <span>{loading ? 'Cadastrando...' : 'Criar conta médica'}</span>
                     {!loading && <ArrowRight size={18} strokeWidth={2.25} aria-hidden />}
                   </button>
